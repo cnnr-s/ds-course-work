@@ -208,3 +208,20 @@ print(f"Categories Bought: {', '.join(categories_bought)}")
 print(f"First Purchase: {min(dates)} \nLatest Purchase: {max(dates)}")
 
 
+
+# task 9 - data quality check
+    # the set only includes unique price values for any given product
+product_prices = defaultdict(set)
+for o in orders:
+    product_prices[o["product"]].add(o['unit_price'])
+
+    # only includes the product prices with the unique set that contains more than one price
+price_conflicts = {product: price for product, price in product_prices.items() if len(price) > 1}
+
+# an empty dict is False - no len() check needed
+if price_conflicts:
+    print(f"\nThere are price conflicts with: ")
+    for prod, prices in price_conflicts.items():
+        print(f"    {prod}: {sorted(prices)}")
+else:
+    print("\nThere are no price conflicts.")
