@@ -180,5 +180,31 @@ for customer in sorted(tech_customers - furniture_customers):           # set op
 
 
 
+# task 8 - customer profile lookup
+    # new customer gets an empty list automatically; a plain {} would raise KeyError on the first .append
+customer_lookup = defaultdict(list)
+for o in orders:
+    customer_lookup[o["customer"]].append(o)
+profile_customer = "Red River Schools"
+profile_orders = customer_lookup[profile_customer]
+
+
+    # number of orders, total spend, categories bought, first and latest order date
+total_spend = 0
+tracked = set()
+dates = []
+categories_bought = {p['category'] for p in profile_orders}
+for p in profile_orders:
+    total_spend += p['line_total']
+
+    dates.append(p['date'])
+
+
+    # dates[0], dates[-1] only works if the list is already in date order; mix/max checks every value
+print(f"\n{profile_customer}")
+print(f"Number of Orders: {len(profile_orders)}")
+print(f"Total Spend: ${total_spend:.2f}")
+print(f"Categories Bought: {', '.join(categories_bought)}")
+print(f"First Purchase: {min(dates)} \nLatest Purchase: {max(dates)}")
 
 
