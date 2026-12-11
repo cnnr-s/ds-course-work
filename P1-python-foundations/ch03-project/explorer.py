@@ -225,3 +225,31 @@ if price_conflicts:
         print(f"    {prod}: {sorted(prices)}")
 else:
     print("\nThere are no price conflicts.")
+
+
+
+# challenge component
+    # token rules: the notes are separated by whitespaces and non-alphebetical characters / non-words. non-words are ",","  "," ", "'". all text is converted to lower. 
+
+# tasks 1 & 2 - tokenize and build index
+word_index = defaultdict(set)
+for o in orders:
+    tokens = o['notes'].lower().replace(",", " ").replace("'", " ").split()
+
+    for word in tokens:
+        word_index[word].add(o['order_id'])
+
+    # 10 most common words with frequency of appearance
+top_common_words = sorted(word_index.items(), key=lambda r: (-len(r[1]), r[0]))[:10]
+print(f"\n10 Most Common Words From Order Notes")
+for index, (word, orders) in enumerate(top_common_words, start = 1):
+    print(f"{index:>2}.  {word}: {len(orders)}")
+
+
+# task 3 - answer queries
+queries = ["invoice", "rush AND email","rush AND delivery AND office", "damaged OR replacement", "pizza", "rush AND pizza"]
+
+for q in queries:
+    if "and" in q:
+        q.split(' ')
+        
